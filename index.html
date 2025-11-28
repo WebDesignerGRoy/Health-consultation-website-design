@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Consultation Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #f8f9fa;
+            --accent-color: #ff6b6b;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            background-color: #ffffff;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffd700 !important;
+            transform: translateY(-2px);
+        }
+
+        /* Brain Section */
+        .brain-section {
+            padding: 60px 0;
+            background-color: var(--secondary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brain-illustration {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .brain-content h2 {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Decorative Elements */
+        .decoration {
+            position: absolute;
+            z-index: 1;
+        }
+
+        .car-decoration {
+            bottom: 20px;
+            right: 50px;
+            font-size: 3rem;
+            color: var(--accent-color);
+            animation: drive 15s linear infinite;
+        }
+
+        @keyframes drive {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(calc(100vw + 100px)); }
+        }
+
+        /* Newsfeed Section */
+        .newsfeed-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .news-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .news-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .news-card-title {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Testimony Section */
+        .testimony-section {
+            padding: 60px 0;
+            background-color: var(--secondary-color);
+        }
+
+        .testimony-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .testimony-card::before {
+            content: '\f10d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            color: rgba(44, 90, 160, 0.1);
+            font-size: 2rem;
+        }
+
+        .person-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+        }
+
+        .person-name {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .person-title {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 60px 0;
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .category-card:hover .category-icon {
+            color: white;
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .shelf-decoration {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background-color: #8B4513;
+            border-top: 5px solid #654321;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .brain-section {
+                text-align: center;
+            }
+            
+            .car-decoration {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">HealthHub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">ABOUT</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">SERVICES</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">NEWS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">CONTACT</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Brain Section -->
+    <section class="brain-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4">
+                    <img src="https://picsum.photos/seed/universalimage/600/400.jpg" alt="Universal Image" class="brain-illustration">
+                </div>
+                <div class="col-lg-6">
+                    <div class="brain-content">
+                        <h2>How We Think the Brain Works</h2>
+                        <p>Our brain is the most complex organ in the human body. It controls our thoughts, memory, emotions, touch, motor skills, vision, breathing, temperature, hunger, and every process that regulates our body.</p>
+                        <p>Understanding how the brain works is crucial for developing effective treatments for neurological disorders and improving mental health.</p>
+                        <button class="btn btn-primary mt-3">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="decoration car-decoration">
+            <i class="fas fa-car-side"></i>
+        </div>
+    </section>
+
+    <!-- Newsfeed Section -->
+    <section class="newsfeed-section">
+        <div class="container">
+            <h2 class="section-title">Newsfeed</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card news-card">
+                        <img src="https://picsum.photos/seed/universalimage/400/200.jpg" class="card-img-top" alt="Universal Image">
+                        <div class="card-body">
+                            <h5 class="card-title news-card-title">The Crossbow Cannibal</h5>
+                            <p class="card-text">Latest research on criminal psychology and brain patterns that lead to extreme behaviors.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card news-card">
+                        <img src="https://picsum.photos/seed/universalimage/400/200.jpg" class="card-img-top" alt="Universal Image">
+                        <div class="card-body">
+                            <h5 class="card-title news-card-title">Breakthrough in Alzheimer's Research</h5>
+                            <p class="card-text">Scientists discover new pathway that could lead to effective treatments for Alzheimer's disease.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card news-card">
+                        <img src="https://picsum.photos/seed/universalimage/400/200.jpg" class="card-img-top" alt="Universal Image">
+                        <div class="card-body">
+                            <h5 class="card-title news-card-title">Mental Health Awareness Month</h5>
+                            <p class="card-text">Join us in spreading awareness about mental health and reducing stigma in our communities.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimony Section -->
+    <section class="testimony-section">
+        <div class="container">
+            <h2 class="section-title">Testimony</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="testimony-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://picsum.photos/seed/universalimage/150/150.jpg" alt="Universal Image" class="person-img me-3">
+                            <div>
+                                <h5 class="person-name">Dr. Sarah Johnson</h5>
+                                <p class="person-title">Neurologist</p>
+                            </div>
+                        </div>
+                        <p>"The insights from this platform have revolutionized how I approach patient care. The brain research presented here is cutting-edge and has directly improved my treatment protocols."</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="testimony-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://picsum.photos/seed/universalimage/150/150.jpg" alt="Universal Image" class="person-img me-3">
+                            <div>
+                                <h5 class="person-name">Michael Chen</h5>
+                                <p class="person-title">Patient Advocate</p>
+                            </div>
+                        </div>
+                        <p>"After my diagnosis, I felt lost. This platform not only provided me with information but also connected me with a community that understood my journey. It's been life-changing."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Categories</h2>
+            <div class="row">
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <img src="https://picsum.photos/seed/universalimage/100/100.jpg" alt="Universal Image" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
+                        </div>
+                        <h5>Product Positioning</h5>
+                        <p>Strategic approaches to position health products in the market</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <img src="https://picsum.photos/seed/universalimage/100/100.jpg" alt="Universal Image" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
+                        </div>
+                        <h5>Neuroscience</h5>
+                        <p>Latest discoveries in brain science and neurology</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <img src="https://picsum.photos/seed/universalimage/100/100.jpg" alt="Universal Image" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
+                        </div>
+                        <h5>Mental Health</h5>
+                        <p>Resources and support for mental wellbeing</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <img src="https://picsum.photos/seed/universalimage/100/100.jpg" alt="Universal Image" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
+                        </div>
+                        <h5>Treatment Options</h5>
+                        <p>Comprehensive guide to available treatments</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="shelf-decoration"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 HealthHub. All rights reserved.</p>
+            <div class="mt-2">
+                <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add active class to nav links
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Category cards click event
+        const categoryCards = document.querySelectorAll('.category-card');
+        categoryCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const category = this.querySelector('h5').textContent;
+                alert(`You clicked on ${category} category`);
+            });
+        });
+    </script>
+</body>
+</html>
